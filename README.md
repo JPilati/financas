@@ -18,11 +18,14 @@ Aplicação web de controle financeiro pessoal: registre receitas e despesas, or
 ## Como rodar
 
 ```bash
-npm install
-cp .env.example .env      # ajuste os valores se precisar
-docker compose up -d      # PostgreSQL com os bancos financas e financas_test
-npm run dev               # API em http://localhost:3333 e web em http://localhost:5173
+npm install                      # também gera o Prisma Client
+cp .env.example .env             # preencha JWT_SECRET (o comando para gerar está no arquivo)
+docker compose up -d             # PostgreSQL com os bancos financas e financas_test
+npm run db:deploy -w apps/api    # aplica as migrations no banco de desenvolvimento
+npm run dev                      # API em http://localhost:3333 e web em http://localhost:5173
 ```
+
+A API valida as variáveis de ambiente ao iniciar e, se faltar alguma obrigatória, para com uma mensagem dizendo qual.
 
 Em desenvolvimento o front chama `/api/...` na própria origem e o Vite repassa para a API.
 
@@ -38,6 +41,15 @@ Para conferir: `http://localhost:5173/api/health` deve responder `{ "status": "o
 | `npm run format`    | Formata o código com Prettier                |
 | `npm run typecheck` | Checagem de tipos (TypeScript) nos dois apps |
 | `npm test`          | Roda os testes dos dois apps                 |
+
+Banco de dados (rode com `-w apps/api`):
+
+| Comando              | O que faz                                                 |
+| -------------------- | --------------------------------------------------------- |
+| `npm run db:migrate` | Cria uma nova migration a partir do schema e aplica (dev) |
+| `npm run db:deploy`  | Aplica as migrations pendentes                            |
+
+Os testes da API usam o banco `DATABASE_URL_TEST`: as migrations são aplicadas antes da suíte e os dados são apagados entre um teste e outro.
 
 ## Estrutura
 
