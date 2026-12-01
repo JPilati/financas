@@ -5,9 +5,13 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['**/dist', '**/coverage', '**/node_modules'] },
+  { ignores: ['**/dist', '**/coverage', '**/node_modules', 'apps/api/src/generated'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
+  {
+    // Parâmetros com _ são intencionais (ex.: o `next` obrigatório no error handler do Express)
+    rules: { '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }] },
+  },
   {
     files: ['apps/api/**/*.ts'],
     languageOptions: { globals: globals.node },
