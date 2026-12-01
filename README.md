@@ -2,7 +2,7 @@
 
 Aplicação web de controle financeiro pessoal: registre receitas e despesas, organize por categorias e acompanhe tudo num dashboard mensal.
 
-> Em desenvolvimento. A especificação da v1 está em [`docs/SPEC-v1.md`](docs/SPEC-v1.md).
+> Em desenvolvimento.
 
 ## Stack
 
@@ -45,7 +45,6 @@ Para conferir: `http://localhost:5173/api/health` deve responder `{ "status": "o
 apps/
   api/   → back-end (Express)
   web/   → front-end (React + Vite)
-docs/    → especificação
 docker/  → script de criação do banco de teste
 docker-compose.yml
 ```
